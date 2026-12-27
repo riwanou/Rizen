@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.0)
+cmake_minimum_required(VERSION 3.18)
 
 # set project
 project(app)
@@ -14,8 +14,22 @@ message(STATUS "CMAKE_FINDCMAKE: " ${CMAKE_SOURCE_DIR}/CMAKE)
 
 # set cmake vars
 set(CMAKE_CXX_STANDARD 17)
+add_definitions(-DGLM_ENABLE_EXPERIMENTAL)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_SOURCE_DIR}/CMAKE")
+
+# download entt, imgui and stb_image in extern/ the first time
+set(EXTERN ${CMAKE_SOURCE_DIR}/extern)
+if (NOT EXISTS ${EXTERN}/stb_image.h)
+    file(DOWNLOAD https://github.com/skypjack/entt/archive/refs/tags/v3.7.1.tar.gz ${CMAKE_BINARY_DIR}/entt.tar.gz)
+    file(DOWNLOAD https://github.com/ocornut/imgui/archive/refs/tags/v1.79.tar.gz ${CMAKE_BINARY_DIR}/imgui.tar.gz)
+    file(ARCHIVE_EXTRACT INPUT ${CMAKE_BINARY_DIR}/entt.tar.gz DESTINATION ${CMAKE_BINARY_DIR})
+    file(ARCHIVE_EXTRACT INPUT ${CMAKE_BINARY_DIR}/imgui.tar.gz DESTINATION ${CMAKE_BINARY_DIR})
+    file(COPY ${CMAKE_BINARY_DIR}/entt-3.7.1/src/entt DESTINATION ${EXTERN})
+    file(GLOB IMGUI_FILES ${CMAKE_BINARY_DIR}/imgui-1.79/*.* ${CMAKE_BINARY_DIR}/imgui-1.79/examples/imgui_impl_opengl3.* ${CMAKE_BINARY_DIR}/imgui-1.79/examples/imgui_impl_sdl.*)
+    file(COPY ${IMGUI_FILES} DESTINATION ${EXTERN}/imgui)
+    file(DOWNLOAD https://raw.githubusercontent.com/nothings/stb/0224a44a10564a214595797b4c88323f79a5f934/stb_image.h ${EXTERN}/stb_image.h)
+endif()
 
 # source files
 set(SOURCE_FILES 

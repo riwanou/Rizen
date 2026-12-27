@@ -1,7 +1,11 @@
+#include <unistd.h>
 #include "zgame/game/main_game.h"
 
 int main()
 {
+    // shaders, models and textures are found from the build folder
+    chdir(SDL_GetBasePath());
+
     App* app = new App();
     AppInfo info;
     info.size_x = 820;

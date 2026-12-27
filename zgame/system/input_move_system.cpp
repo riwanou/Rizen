@@ -40,14 +40,14 @@ void InputMoveSystem::update_direction(MoveComponent* move, InputMoveComponent* 
         input_move->direction.y = Input::left_controller_axis().y;
 
         // Keyboard
-        if (Input::key_down(SDLK_z))
+        if (Input::key_down(SDLK_w))
             input_move->direction.y = -1;
         else if (Input::key_down(SDLK_s))
             input_move->direction.y = 1;
 
         if (Input::key_down(SDLK_d))
             input_move->direction.x = 1;
-        else if (Input::key_down(SDLK_q))
+        else if (Input::key_down(SDLK_a))
             input_move->direction.x = -1;
 
         if (glm::length(input_move->direction) > 1)
